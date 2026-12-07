@@ -214,14 +214,6 @@ details.fold>.inner{padding:0 10px 12px}
 .addr a,.links a{flex:none;font-size:12px;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:0 8px;background:var(--mizu)}
 .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .links a{font-size:12.5px;padding:2px 10px;background:var(--yama)}
-.links.off a{background:var(--take-l)}
-.yh-btn{display:inline-flex;align-items:center;gap:4px;margin-top:7px;font-size:12.5px;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:2px 10px;background:var(--mizu-l)}
-.yh-btn svg{width:15px;height:15px}
-.alt-list .yh-mini{font-size:11.5px;text-decoration:none;border:1.5px solid var(--ink);border-radius:999px;padding:0 6px;margin-left:4px;background:var(--mizu-l);white-space:nowrap}
-.guide-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:10px 12px;border:var(--line);border-radius:18px;background:var(--coral-l);box-shadow:3px 3px 0 var(--ink);text-decoration:none;font-size:15px}
-.guide-btn svg{width:24px;height:24px}
-.guide-btn small{display:block;font-size:11.5px;opacity:.75}
-.fee-row{display:grid;grid-template-columns:1fr 104px;gap:6px}
 .tl-list{margin:6px 0 0;padding:0;list-style:none;font-size:13.5px}
 .tl-list li{position:relative;padding-left:16px;margin:3px 0;line-height:1.5}
 .tl-list li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border:2px solid var(--ink);border-radius:50%;background:var(--paper)}
@@ -397,6 +389,7 @@ html.rm{scroll-behavior:auto}
 html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition:none!important}
 @media (min-width:640px){.flights{grid-template-columns:1fr 1fr}.hero h1{font-size:36px}.tools{grid-template-columns:repeat(6,1fr)}}
 
+.dining-info{font-size:.875rem;line-height:1.55;border-left:3px solid var(--take);padding:4px 8px;margin:6px 0}.transit-now{display:inline-block;font-size:.875rem;margin:5px 5px 5px 0;padding:3px 8px;background:var(--mizu-l);border:1px solid;border-radius:8px}
 </style>
 </head>
 <body>
@@ -502,8 +495,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 
         <details class="fold home-fold" data-key="tools" open>
           <summary><svg style="width:22px;height:22px" aria-hidden="true"><use href="#i-tools"/></svg><span class="grow">旅行工具</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-          <div class="inner"><div class="tools" id="homeTools"></div>
-            <a class="guide-btn" href="fukuoka-guide.pdf" target="_blank" rel="noopener" download><svg aria-hidden="true"><use href="#i-list"/></svg><span>下載離線旅遊書（PDF）<small>冇網絡都睇得：行程、地址、班次、地圖、清單、記帳表</small></span></a></div>
+          <div class="inner"><div class="tools" id="homeTools"></div></div>
         </details>
       </div>
     </div>
@@ -655,12 +647,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
             <button type="button" data-taxq="8">自動計 8% 稅</button>
           </div>
           <div class="row2">
-            <div class="field">服務費
-              <div class="fee-row">
-                <input type="number" id="fTaxFee" min="0" step="any" inputmode="decimal" placeholder="例如 155 或 15" aria-label="服務費">
-                <select id="fTaxFeeMode" aria-label="服務費單位"><option value="yen">日圓 ¥</option><option value="pct">% 退稅額</option></select>
-              </div>
-            </div>
+            <label class="field">服務費（¥）<input type="number" id="fTaxFee" min="0" step="any" inputmode="decimal" placeholder="手動輸入，例如 155"></label>
             <div class="field"><span>退稅狀態</span><div class="pills"><label class="pill"><input type="checkbox" id="fTaxDone"><span>已收到退稅</span></label></div></div>
           </div>
           <div class="field"><span>退稅方式</span><div class="pills" id="fTaxMeth"></div></div>
@@ -682,7 +669,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
       <form class="add-person" id="addPerson"><input type="text" id="newPerson" maxlength="12" placeholder="加入同行者名字" aria-label="同行者名字"><button class="btn blue" type="submit">加入</button></form>
     </div></details>
     <details class="fold card" data-key="expsync" style="padding:0;margin-bottom:16px;background:var(--mizu-l)"><summary><span class="grow">雲端同步設定</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner">
-      <label class="field">Google 試算表同步網址（/exec 結尾）<input type="text" id="syncUrl" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></label>
+      <label class="field">舊 Google 試算表嘅 Apps Script 網頁應用程式網址（/exec）<input type="text" id="syncUrl" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></label>
       <div class="form-btns"><button class="btn blue" type="button" id="syncSave">連接</button><button class="btn ghost" type="button" id="syncNow">立即同步</button><button class="btn" type="button" id="syncInvite">分享邀請連結</button></div>
       <p class="share-note">連接後，記帳、退稅、成員、匯率同所有打勾清單都會存喺 Google 試算表，大家一齊編輯（約 20 秒自動更新）。冇網絡時會先存喺手機。清空網址再按「連接」即可中斷。</p>
     </div></details>
@@ -712,41 +699,41 @@ const DAYS = [
   {s:'08:45',e:'13:00',k:'move',t:'香港 → 福岡空港',tags:[['plane','飛機 CX512']],note:'國泰航空・當地時間'},
   {s:'13:30',e:'14:00',k:'move',t:'福岡空港 → 博多站',tags:[['bus','西鐵巴士']],cost:'¥400',note:'先買巴士票／直接用交通卡，再去 6・7 號月台搭車'},
   {s:'14:00',e:'14:15',k:'rest',t:'酒店放行李',tags:[['walk','步行']]},
-  {s:'14:15',e:'14:30',k:'pass',must:1,t:'兌換「JR博多城 ¥1,500 餐飲券」',tags:[['kpass','九州樂享周遊券 ①']],note:'アミュプラザ博多 3F 服務台・出示周遊券 QR code（唔使護照）\n3 張 ¥500・每次消費滿 ¥500 可用・唔找錢・3 個月內有效',list:['可用：くうてん、アミュプラザ博多、アミュエスト、博多デイトス、デイトスアネックス 內的餐廳','唔可以用：博多阪急、其他地方的アミュプラザ','麺屋兼虎（博多デイトス）同 12/18 西新初喜（くうてん）都喺範圍內，入座前問店員最穩陣'],addr:'福岡市博多区博多駅中央街1-1 アミュプラザ博多 3F',links:L_VOUCHER},
-  {s:'14:30',e:'15:15',k:'meal',must:1,t:'遲來的午餐｜麺屋兼虎 博多デイトス店',tags:[['voucher','可用餐飲券']],note:'博多めん街道內・09:30–22:00',addr:'福岡市博多区博多駅中央街1-1 博多デイトス2F 博多めん街道'},
-  {s:'15:30',e:'18:15',k:'shop',t:'買手信（マイング 名產街）',note:'09:00–21:00',list:['にわかせんぺい本舗 東雲堂 — 造型特別的煎餅','博多風美庵 — 明太子蝦餅']},
-  {s:'15:30',e:'17:00',k:'meal',t:'A案 晚餐｜にく屋 肉いち 博多店',note:'16:00–24:00・要提早排隊',addr:'福岡市博多区博多駅南1-2-18 エムビル1F'},
-  {s:'18:30',e:'19:30',k:'meal',t:'B案 晚餐｜極味や 博多店',note:'11:00–22:00・不設預約',addr:'福岡市博多区博多駅中央街2-1 博多バスターミナル1F'},
-  {s:'19:30',e:'21:00',k:'shop',t:'ヨドバシ博多・ロピア 超市',list:['アミュエスト — スリーコインズ 1F、アットコスメ・ローリーズファーム B1F','アミュプラザ博多 — 無印良品 6F、フリークスストア 4F、ハンズ 1–5F','博多阪急 — B1 手信同麵包小點，治一郎在 1F','KITTE博多 — セリア 4F']}
+  {s:'14:15',e:'14:30',k:'pass',must:1,t:'兌換「JR博多城 ¥1,500 餐飲券」',tags:[['kpass','九州樂享周遊券 ①']],note:'アミュプラザ博多（AMU Plaza Hakata） 3F 服務台・出示周遊券 QR code（唔使護照）\n3 張 ¥500・每次消費滿 ¥500 可用・唔找錢・3 個月內有效',list:['可用：くうてん（City Dining KUTEN）、アミュプラザ博多（AMU Plaza Hakata）、アミュエスト（AMU EST）、博多デイトス（Hakata DEITOS）、デイトスアネックス（DEITOS ANNEX） 內的餐廳','唔可以用：博多阪急（Hakata Hankyu）、其他地方的アミュプラザ（AMU Plaza）','麺屋兼虎（博多デイトス（Hakata DEITOS））同 12/18 西新初喜（くうてん（City Dining KUTEN））都喺範圍內，入座前問店員最穩陣'],addr:'福岡市博多区博多駅中央街1-1 アミュプラザ博多 3F',links:L_VOUCHER},
+  {s:'14:30',e:'15:15',k:'meal',must:1,t:'遲來的午餐｜麺屋兼虎 博多デイトス（Hakata DEITOS）店',tags:[['voucher','可用餐飲券']],note:'博多麵街道內',addr:'福岡市博多区博多駅中央街1-1 博多デイトス2F 博多めん街道'},
+  {s:'15:30',e:'18:15',k:'shop',t:'買手信（マイング（MING 手信街） 名產街）',note:'09:00–21:00',list:['にわかせんぺい本舗 東雲堂 — 造型特別的煎餅','博多風美庵 — 明太子蝦餅']},
+  {s:'15:30',e:'17:00',k:'meal',t:'A案 晚餐｜にく屋 肉いち 博多店',note:'15:30 係預留排隊時間，16:00 先開門；建議預約',addr:'福岡市博多区博多駅南1-2-18 エムビル1F'},
+  {s:'18:30',e:'19:30',k:'meal',t:'B案 晚餐｜極味や 博多店',note:'不設預約；漢堡扒要喺鐵板煮熟先食',addr:'福岡市博多区博多駅中央街2-1 博多バスターミナル1F'},
+  {s:'19:30',e:'21:00',k:'shop',t:'ヨドバシ博多（Yodobashi Hakata）・ロピア（LOPIA） 超市',list:['アミュエスト（AMU EST） — スリーコインズ 1F、アットコスメ・ローリーズファーム B1F','アミュプラザ博多（AMU Plaza Hakata） — 無印良品 6F、フリークスストア 4F、ハンズ 1–5F','博多阪急（Hakata Hankyu） — B1 手信同麵包小點，治一郎在 1F','KITTE博多（KITTE Hakata） — セリア 4F']}
  ]},
  {date:'12/14',dow:'一',title:'柳川遊船 × 太宰府',sub:'坐船遊水鄉、食鰻魚飯、參拜太宰府',art:'d2',wx:'F',area:'fuk',items:[
   {s:'07:00',e:'08:35',k:'rest',t:'起身・酒店早餐',note:'早餐 07:25–08:00'},
   {s:'08:47',e:'08:53',k:'move',t:'博多 → 天神',tags:[['subway','地下鐵 空港線']],cost:'¥210',note:'西唐津行・2 番線 → 2 番線'},
-  {s:'08:55',e:'09:20',k:'move',t:'天神 → 西鉄福岡（天神）',tags:[['walk','步行']],note:'跟站內指示牌找「西鉄福岡（天神）」，經天神地下街步行前往'},
+  {s:'08:55',e:'09:20',k:'move',t:'天神 → 西鉄福岡（天神）',tags:[['walk','步行']],note:'跟站內指示牌找「西鉄福岡（天神）」，經天神地下街（Tenjin Underground Mall）步行前往'},
   {s:'09:30',e:'10:19',k:'move',t:'西鉄福岡 → 西鉄柳川',tags:[['nishi','西鐵 天神大牟田線特急']],cost:'¥960',note:'大牟田行・到達 1・2 番線',alt:['10:00 → 10:49（同線特急）']},
   {s:'10:20',e:'10:30',k:'move',t:'前往 松月乘船場（柳川觀光開發）',tags:[['walk','步行']]},
   {s:'10:40',e:'11:40',k:'sight',must:1,t:'柳川遊船',tags:[['boat','遊船']],cost:'¥2,200',note:'09:30 起每 30 分鐘一班，尾班 15:10',alt:['11:10 → 12:10（下一班）']},
-  {s:'11:45',e:'12:45',k:'meal',must:1,t:'午餐｜うなぎ料理 若松屋',note:'11:00–14:30、17:00–19:45・星期三及第 1、3 個星期二休息\n先抽號碼牌再寫人數',addr:'福岡県柳川市沖端町26'},
+  {s:'11:45',e:'12:45',k:'meal',must:1,t:'午餐｜うなぎ料理 若松屋',note:'先抽號碼牌再寫人數',addr:'福岡県柳川市沖端町26'},
   {s:'13:00',e:'13:15',k:'move',t:'柳川市営本城町観光駐車場 搭接駁車',tags:[['bus','接駁車']],note:'班次：12:00／12:30／13:00／14:00／14:30／15:00／15:30／16:00／16:30',alt:['14:00 → 14:15（下一班）']},
   {s:'13:35',e:'14:08',k:'move',t:'西鉄柳川 → 西鉄二日市',tags:[['nishi','西鐵 特急']],cost:'¥780',note:'西鉄福岡行・3・4 番線',alt:['14:35 → 15:08']},
   {s:'14:20',e:'14:26',k:'move',t:'西鉄二日市 → 太宰府',tags:[['nishi','西鐵 太宰府線']],alt:['15:20 → 15:26']},
   {s:'14:30',e:'17:00',k:'sight',must:1,t:'太宰府天滿宮 + 表參道',list:['梅枝餅 安武 — 08:30–18:00','梅枝餅 かさの家 — 09:00–18:00','茶房きくち — 09:00–17:00，星期四休息','明太子泡飯｜味の明太子ふくや 太宰府店 — 09:30–17:30','拉麵｜一蘭 太宰府參道店 — 09:00–19:00']},
   {s:'16:21',e:'16:55',k:'move',t:'太宰府 → 二日市 → 西鉄福岡（天神）',tags:[['nishi','西鐵 太宰府線＋特急']],cost:'¥480',note:'二日市 16:39 轉車',alt:['16:33 出發 → 17:07 抵達','16:50 出發 → 17:17 抵達','17:01 出發 → 17:38 抵達']},
-  {s:'18:00',e:'19:00',k:'meal',t:'晚餐｜やきとり 六三四',note:'17:00–24:00・要預約',addr:'福岡市中央区渡辺通5-3-23-1 プロスペリタ天神Ⅱ 1F'},
+  {s:'18:00',e:'19:00',k:'meal',t:'晚餐｜やきとり 六三四',note:'建議預約',addr:'福岡市中央区渡辺通5-3-23-1 プロスペリタ天神Ⅱ 1F'},
   {s:'20:15',e:'20:45',k:'sight',bk:1,t:'聖誕馬戲 20:15 場（天神中央公園）',note:'如 12/15 天氣唔好，改喺今晚睇・免費，約 30 分鐘'},
-  {s:'晚上',e:'',k:'shop',t:'天神夜逛 → 回博多',tags:[['subway','地下鐵']],list:['ザ・フルフル 明太子法包（星期二休息）','天神地下街／ミーナ天神']}
+  {s:'晚上',e:'',k:'shop',t:'天神夜逛 → 回博多',tags:[['subway','地下鐵']],list:['ザ・フルフル 明太子法包（星期二休息）','天神地下街（Tenjin Underground Mall）／ミーナ天神（Mina Tenjin）']}
  ]},
  {date:'12/15',dow:'二',title:'運河城 × 天神聖誕夜',sub:'行街時間加長，馬戲之後先食天麩羅',art:'d3',wx:'F',area:'fuk',items:[
   {s:'08:00',e:'09:45',k:'rest',t:'起身・酒店早餐',note:'早餐 08:35–09:15'},
   {s:'09:50',e:'09:51',k:'move',t:'博多 → 櫛田神社前',tags:[['subway','地下鐵 七隈線']],cost:'¥210',note:'橋本行・3・4 番線 → 2 番線'},
-  {s:'10:00',e:'13:15',k:'shop',must:1,t:'博多運河城（キャナルシティ博多）',note:'7 號出口',addr:'福岡市博多区住吉1-2'},
+  {s:'10:00',e:'13:15',k:'shop',must:1,t:'キャナルシティ博多（博多運河城）',note:'7 號出口',addr:'福岡市博多区住吉1-2'},
   {s:'13:30',e:'14:30',k:'meal',must:1,ok:1,t:'午餐｜焼肉 大東園 本店',addr:'福岡市博多区上川端町1-1-1'},
   {s:'14:37',e:'14:39',k:'move',t:'櫛田神社前 → 天神南',tags:[['subway','地下鐵 七隈線']],note:'橋本行・2 番線 → 2 番線'},
-  {s:'14:40',e:'17:30',k:'shop',must:1,t:'天神甜點＋購物（慢慢行）',note:'行街時間約 3 小時',list:['蘋果批｜リンゴ 天神地下街店 — 09:00–21:00','芝士撻｜ベイク チーズタルト（天神地下街）— 09:00–21:00','ミーナ天神 — セリア 6F、ハニーズ 5F、ロフト 4F、ジーユー 3F、ユニクロ 1–2F','イオンショッパーズ福岡店 — 2F 大型無印良品，B1 超市']},
+  {s:'14:40',e:'17:30',k:'shop',must:1,t:'天神甜點＋購物（慢慢行）',note:'行街時間約 3 小時',list:['蘋果批｜リンゴ 天神地下街（Tenjin Underground Mall）店 — 09:00–21:00','芝士撻｜ベイク チーズタルト（天神地下街（Tenjin Underground Mall））— 09:00–21:00','ミーナ天神（Mina Tenjin） — セリア 6F、ハニーズ 5F、ロフト 4F、ジーユー 3F、ユニクロ 1–2F','イオンショッパーズ福岡店（AEON Shoppers Fukuoka） — 2F 大型無印良品，B1 超市']},
   {s:'17:35',e:'17:55',k:'sight',t:'天神聖誕市集：先影相（福岡市役所西側廣場）',note:'17:00–23:00・睇完馬戲同食完飯可以再返嚟'},
   {s:'18:15',e:'18:45',k:'sight',must:1,t:'聖誕馬戲 クリスマスサーカス（天神中央公園）',note:'免費・約 30 分鐘・18:15／20:15 兩場\n提早 10–15 分鐘到；雨天或強風取消\n後備：12/14（一）20:15 場'},
   {s:'18:50',e:'20:00',k:'meal',must:1,t:'晚餐｜天麩羅処ひらお 天神アクロス店',note:'天神中央公園隔籬，睇完馬戲直接去排隊\n10:30–20:30（最後點餐 20:00）・不設預約・只收現金',list:['定食約 ¥940–1,040；排隊可能要 1 小時，太長就轉後備','免費小菜「イカの塩辛」係生魷魚，唔食可以唔要'],addr:'福岡市中央区天神1-1-1 アクロス福岡 B2F'},
-  {s:'',e:'',k:'meal',bk:1,t:'後備晚餐｜博多らーめん シンシン 福岡PARCO店',note:'天神本店 12/15（第 3 個星期二）休息・營業時間出發前確認',addr:'福岡市中央区天神2-11-1 福岡PARCO本館 B1'},
+  {s:'',e:'',k:'meal',bk:1,t:'後備晚餐｜博多らーめん シンシン 福岡PARCO（Fukuoka PARCO）店',note:'天神本店 12/15（第 3 個星期二）休息・營業時間出發前確認',addr:'福岡市中央区天神2-11-1 福岡PARCO本館 B1'},
   {s:'20:00',e:'21:00',k:'sight',t:'返聖誕市集＋光のフォレスト・聖誕老人廣場',note:'市役所市集開到 23:00・光のフォレスト攤位開到 22:00'},
   {s:'21:00',e:'21:15',k:'sight',t:'福博であい橋（中洲燈飾）',tags:[['walk','步行']],note:'17:00 至凌晨 1:00 亮燈'},
   {s:'21:20',e:'21:30',k:'move',t:'中洲川端 → 博多',tags:[['subway','地下鐵 空港線']],cost:'¥210',note:'2 個站'}
@@ -755,7 +742,7 @@ const DAYS = [
   {s:'08:25',e:'10:10',k:'rest',t:'起身・酒店早餐',note:'早餐 08:50–09:30'},
   {s:'10:20',e:'11:07',k:'move',t:'博多 → 小倉',tags:[['jr','JR 特急 ソニック15号'],['jrpass','福岡廣域周遊券 第1日']],note:'坐自由席・大分行・3 番線 → 7 番線\n喺有人閘口出示手機票（截圖無效）',alt:['ソニック17号 11:00 → 11:40，轉 11:56 → 門司港 12:10']},
   {s:'11:23',e:'11:37',k:'move',t:'小倉 → 門司港',tags:[['jr','JR 鹿兒島本線'],['jrpass','周遊券']],note:'門司港行・8 番線'},
-  {s:'11:45',e:'12:50',k:'meal',t:'午餐｜門司港三選一',list:['プリンセスピピ門司港 — 星期一 11:00–15:30，其他日子 11:00–20:30','ベアフルーツ — 星期一至四、日 11:00–20:30','ミルクホール門司港 — 星期日至四 10:00–20:00'],addr:'北九州市門司区西海岸1-4-7'},
+  {s:'11:45',e:'12:50',k:'meal',t:'午餐｜門司港三選一'},
   {s:'13:00',e:'13:30',k:'sight',must:1,t:'① 旧門司三井倶楽部：兌換通行證＋參觀 2F',tags:[['kpass','九州樂享周遊券 ②']],note:'1F 售票處出示 QR code 換紙票（只限當日用，每館 1 次）\n2F 收費區 9:00–17:00',addr:'北九州市門司区港町7-1',links:L_MOJI},
   {s:'13:35',e:'14:30',k:'sight',must:1,t:'② 関門海峡ミュージアム',tags:[['walk','步行約 5 分鐘']],note:'9:00–17:00（最後入館 16:30）',addr:'北九州市門司区西海岸1-3-3'},
   {s:'14:35',e:'15:00',k:'sight',t:'藍翼門司吊橋・旧大阪商船（外觀）',tags:[['walk','步行']],note:'開橋 14:00／15:00（約 20 分鐘後閉橋）\n旧大阪商船唔包喺 3 館通行證，喺外面影相就得',addr:'北九州市門司区港町4-1'},
@@ -764,7 +751,7 @@ const DAYS = [
   {s:'15:59',e:'16:23',k:'move',t:'門司港 → 八幡',tags:[['jr','JR 鹿兒島本線 快速'],['jrpass','周遊券']],note:'羽犬塚行',alt:['15:41 → 16:15（普通・南福岡行）','16:23 → 17:01（普通・遠賀川行，配 17:05 接駁車）','16:42 門司港發（区間快速・羽犬塚行）']},
   {s:'16:45',e:'16:55',k:'move',t:'JR八幡站 → 皿倉山纜車山麓站',tags:[['bus','免費接駁車']],note:'平日 11–3 月始發 16:45（尾班 20:15 山麓站發）'},
   {s:'17:00',e:'17:11',k:'sight',must:1,t:'皿倉山 上山睇日落及夜景',tags:[['cable','纜車＋斜坡車'],['kpass','九州樂享周遊券 ③']],note:'用「皿倉山纜車來回票」・17:08 轉斜坡車（冬季營業至 20:00・上山尾班 19:20）',alt:['如第一班上唔到：17:30 纜車 → 17:38 斜坡車']},
-  {s:'17:30',e:'18:30',k:'meal',t:'晚餐（考慮中）｜皿倉山展望台レストラン 天宮',note:'11–3 月 11:00–19:00（最後點餐 18:30）・星期二休息',addr:'北九州市八幡東区尾倉1481-1'},
+  {s:'17:30',e:'18:30',k:'meal',t:'晚餐（考慮中）｜皿倉山展望台レストラン 天宮',note:'山頂展望台 2F',addr:'北九州市八幡東区尾倉1481-1'},
   {s:'18:33',e:'19:10',k:'move',t:'落山 → JR八幡站',tags:[['cable','斜坡車＋纜車']],note:'18:33 斜坡車 → 18:40 纜車 → 19:00 接駁車',alt:['18:53 斜坡車 → 19:00 纜車 → 19:15 接駁車']},
   {s:'19:33',e:'20:41',k:'move',t:'八幡 → 博多',tags:[['jr','JR 鹿兒島本線 区間快速'],['jrpass','周遊券']],note:'荒木行・直達免轉車',alt:['19:07 → 20:19（快速・羽犬塚行・博多 6 番線着）','19:33 → 黒崎 19:36，轉 19:50 特急 ソニック52号 → 博多 20:28（5 番線着・自由席）','19:50 發（普通・博多行）']}
  ]},
@@ -772,19 +759,19 @@ const DAYS = [
   {s:'08:25',e:'10:10',k:'rest',t:'起身・酒店早餐',note:'早餐 08:50–09:30'},
   {s:'10:20',e:'10:56',k:'move',t:'博多 → 黒崎',tags:[['jr','JR 特急 ソニック15号'],['jrpass','福岡廣域周遊券 第2日']],note:'坐自由席・大分行・3 番線 → 2 番線'},
   {s:'11:04',e:'11:09',k:'move',t:'黒崎 → スペースワールド站',tags:[['jr','JR 鹿兒島本線'],['jrpass','周遊券']],note:'門司港行・4 番線 → 3・4 番線',alt:['10:32 → 11:32 区間快速直達（門司港行）','ソニック19号 11:20 → 黒崎 11:55，轉 11:59 → 12:04']},
-  {s:'11:15',e:'16:20',k:'shop',must:1,t:'ジ アウトレット北九州・イオンモール',tags:[['walk','步行']],note:'行足 5 個鐘・午餐喺フードコート',addr:'北九州市八幡東区東田4-1-1'},
+  {s:'11:15',e:'16:20',k:'shop',must:1,t:'ジ アウトレット北九州（THE OUTLETS KITAKYUSHU）・イオンモール（AEON Mall）',tags:[['walk','步行']],note:'行足 5 個鐘・午餐喺フードコート',addr:'北九州市八幡東区東田4-1-1'},
   {s:'16:36',e:'16:47',k:'move',t:'スペースワールド → 西小倉',tags:[['jr','JR 鹿兒島本線 区間快速'],['jrpass','周遊券']],note:'門司港行・11 分鐘（出閘後行約 5 分鐘到小倉城）',alt:['16:04 → 16:14（普通・門司港行）','16:19 → 16:30（区間快速・門司港行）','17:01 → 17:12（普通・門司港行）']},
   {s:'17:00',e:'18:00',k:'sight',must:1,t:'小倉城・小倉城庭園',tags:[['kpass','九州樂享周遊券 ④']],note:'11–3 月 9:00–19:00（最後入場時間出發前確認）\n西小倉站步行約 5 分鐘',addr:'北九州市小倉北区城内2-1'},
   {s:'18:00',e:'19:00',k:'sight',must:1,t:'小倉聖誕市集（小倉城下・紫川）',note:'北九州市役所北側廣場・紫川親水廣場\n平日 17:00–22:00・行埋鷗外橋燈光隧道・只食小食'},
-  {s:'19:00',e:'20:00',k:'meal',must:1,t:'晚餐｜ぎょらん亭 魚町店',note:'北九州豚骨拉麵・推介「どろラーメン」\n11:00–24:00・不設預約・用食券機',addr:'北九州市小倉北区魚町3-2-17 1F'},
+  {s:'19:00',e:'20:00',k:'meal',must:1,t:'晚餐｜ぎょらん亭 魚町店',note:'北九州豚骨拉麵・推介「どろラーメン」\n不設預約・用食券機',addr:'北九州市小倉北区魚町3-2-17 1F'},
   {s:'',e:'',k:'meal',bk:1,t:'後備晚餐｜天ぷら 天善',note:'11:00–22:00・只收現金\n※天ぷら定食ふじしま 逢星期四休息，今日去唔到',addr:'北九州市小倉北区京町2-5-13 佐々木ビル1F'},
   {s:'20:05',e:'20:50',k:'move',t:'小倉 → 博多',tags:[['jr','JR 特急 ソニック54号'],['jrpass','周遊券']],note:'博多行・4 番線發 → 5 番線着・坐自由席（45 分鐘）\nぎょらん亭行去小倉站約 7 分鐘；食晏少少可搭 20:40 備選班次',alt:['20:07 → 21:04（JR 鹿兒島本線 快速・荒木行・5 番線發）','20:40 → 21:29（JR 特急 ソニック56号・博多行・4 番線發 → 5 番線着・自由席）','21:14 → 22:04（JR 特急 にちりんシーガイア14号・博多行・4 番線發 → 6 番線着・自由席）']},
-  {s:'',e:'',k:'move',bk:1,t:'後備：唔去小倉，直接由スペースワールド返博多',tags:[['jr','JR ＋ 特急 ソニック40号'],['jrpass','周遊券']],note:'16:40 出發，黒崎 16:51 轉車，17:28 到博多\n晚餐改去 博多うどん酒場 和八（アミュプラザ博多 10F，可用餐飲券）',alt:['16:59 出發 → 博多 17:49（ソニック42号）','17:13 出發 → 博多 18:21','17:41 出發 → 博多 18:31（ソニック44号）']}
+  {s:'',e:'',k:'move',bk:1,t:'後備：唔去小倉，直接由スペースワールド返博多',tags:[['jr','JR ＋ 特急 ソニック40号'],['jrpass','周遊券']],note:'16:40 出發，黒崎 16:51 轉車，17:28 到博多\n晚餐改去 博多うどん酒場 和八（アミュプラザ博多（AMU Plaza Hakata） 10F，可用餐飲券）',alt:['16:59 出發 → 博多 17:49（ソニック42号）','17:13 出發 → 博多 18:21','17:41 出發 → 博多 18:31（ソニック44号）']}
  ]},
  {date:'12/18',dow:'五',title:'福岡 → 香港',sub:'午餐、買手信、回家',art:'d6',wx:'F',area:'hakata',passes:[['voucher','用 JR博多城 餐飲券']],items:[
   {s:'08:45',e:'10:50',k:'rest',t:'起身・酒店早餐・執行李',note:'早餐 09:00–09:50'},
   {s:'10:50',e:'11:00',k:'rest',t:'退房＋寄存行李'},
-  {s:'11:30',e:'12:45',k:'meal',must:1,ok:1,t:'午餐｜西新初喜',tags:[['voucher','用 JR博多城 餐飲券']],note:'11:00–15:00、17:00–22:00\n餐飲券每張 ¥500，消費滿 ¥500 可用（一次可用幾張）',addr:'福岡市博多区博多駅中央街1-1 アミュプラザ博多 10F',links:[L_VOUCHER[0]]},
+  {s:'11:30',e:'12:45',k:'meal',must:1,ok:1,t:'午餐｜西新初喜',tags:[['voucher','用 JR博多城 餐飲券']],note:'餐飲券每張 ¥500，消費滿 ¥500 可用（一次可用幾張）',addr:'福岡市博多区博多駅中央街1-1 アミュプラザ博多 10F',links:[L_VOUCHER[0]]},
   {s:'12:45',e:'13:00',k:'rest',t:'回酒店取行李',tags:[['walk','步行']]},
   {s:'13:00',e:'13:30',k:'move',t:'博多站 → 福岡空港',tags:[['bus','西鐵巴士']],cost:'¥400'},
   {s:'13:30',e:'16:00',k:'shop',t:'機場＋買手信'},
@@ -793,45 +780,6 @@ const DAYS = [
 ];
 
 const DAYCOL = ['#F2A497','#B9DAA5','#F6D27A','#A8D3E6','#CFC3E8','#FFFCF6'];
-/* 官方網站：按標題自動加入 */
-const OFFICIAL = [
- [/聖誕馬戲/, [['聖誕馬戲 REVERIE 官網','https://christmas-advent.jp/news/reverie2026/']]],
- [/天神聖誕市集/, [['クリスマスアドベント官網','https://christmas-advent.jp/']]],
- [/光のフォレスト/, [['光のフォレスト官網','https://christmas-advent.jp/fukuoka-chuo-koen/']]],
- [/小倉聖誕市集/, [['小倉聖誕市集官網','https://kitakyushu-christmasmarket.jp/'],['小倉燈飾官網','https://kokura-illumination.jp/']]],
- [/皿倉山 上山/, [['皿倉山纜車官網','https://www.sarakurayama-cablecar.co.jp/'],['纜車時刻表','https://www.sarakurayama-cablecar.co.jp/timetable/']]],
- [/旧門司三井倶楽部/, [['門司港レトロ官網','https://mojiko-retoro9.jp/']]],
- [/関門海峡ミュージアム/, [['関門海峡ミュージアム官網','https://mojiko-retoro9.jp/spot/kanmon_kaikyo_museum/']]],
- [/門司港レトロ展望室/, [['展望室官網','https://mojiko-retoro9.jp/spot/mojiko_retro_observation_room/']]],
- [/アウトレット北九州/, [['ジ アウトレット北九州官網','https://the-outlets-kitakyushu.aeonmall.com/']]],
- [/^小倉城・/, [['小倉城官網','https://kokura-castle.jp/']]],
- [/太宰府天滿宮/, [['太宰府天滿宮官網','https://www.dazaifutenmangu.or.jp/']]],
- [/博多運河城/, [['キャナルシティ博多官網','https://canalcity.co.jp/']]]
-];
-DAYS.forEach(d => d.items.forEach(it => { const m = OFFICIAL.find(([re]) => re.test(it.t)); if (m) it.off = m[1]; }));
-/* Yahoo!乗換案内：自動由標題「A → B」抽出車站 */
-const STN = {
- '博多':'博多','博多站':'博多','天神':'天神','天神南':'天神南','西鉄福岡':'西鉄福岡(天神)','西鉄福岡（天神）':'西鉄福岡(天神)',
- '西鉄柳川':'西鉄柳川','西鉄二日市':'西鉄二日市','二日市':'西鉄二日市','太宰府':'太宰府','櫛田神社前':'櫛田神社前','中洲川端':'中洲川端',
- '小倉':'小倉(福岡県)','門司港':'門司港','八幡':'八幡','JR八幡站':'八幡','黒崎':'黒崎','スペースワールド':'スペースワールド','スペースワールド站':'スペースワールド',
- '西小倉':'西小倉','福岡空港':'福岡空港'
-};
-const RAIL_TAGS = ['jr','subway','nishi'];
-function yahooURL(day, from, to, time){
-  const p = new URLSearchParams({from, to, y:'2026', m:'12', d:String(13 + day), type:'1', ticket:'ic', expkind:'1', ws:'3', s:'0'});
-  const t = /(\d{1,2}):(\d{2})/.exec(time || '');
-  if (t){ p.set('hh', String(+t[1])); p.set('m1', t[2][0]); p.set('m2', t[2][1]); }
-  return 'https://transit.yahoo.co.jp/search/result?' + p.toString();
-}
-function yahooFor(day, it, time){
-  if (it.k !== 'move' || !(it.tags || []).some(([k]) => RAIL_TAGS.includes(k) || (k === 'bus' && /西鐵巴士/.test(it.tags.map(x => x[1]).join())))) return null;
-  let parts = it.t.split('→').map(x => x.trim());
-  if (parts.length < 2) return null;
-  const norm = x => STN[x] || STN[x.replace(/（.*?）/g, '')] || null;
-  const f = norm(parts[0]), t = norm(parts[parts.length - 1]);
-  if (!f || !t) return null;
-  return {f, t, url: yahooURL(day, f, t, time === undefined ? it.s : time)};
-}
 const OV = {
  pins:{
   airport:{x:122,y:160,n:'福岡空港',d:[0,5]},
@@ -878,12 +826,12 @@ const INSETS = {
   pins:[
    {x:144,y:76,n:'博多 AMU PLAZA（3F 換餐飲券・6F 無印・4F Freak\'s Store・1–5F Hands・10F 西新初喜）',d:[0,5],no:'1'},
    {x:149,y:30,n:'博多 AMU EST（1F 3COINS・B1F @cosme・Lowrys Farm）',d:[0],no:'2'},
-   {x:144,y:144,n:'博多阪急（B1 伴手禮及麵包小點・1F 治一郎）',d:[0],no:'3'},
+   {x:144,y:144,n:'博多阪急（Hakata Hankyu）（B1 伴手禮及麵包小點・1F 治一郎）',d:[0],no:'3'},
    {x:54,y:140,n:'KITTE 博多（4F Seria）',d:[0],no:'4'},
    {x:215,y:80,n:'博多 DEITOS（2F 博多めん街道：麺屋兼虎）',d:[0],no:'5'},
-   {x:223,y:30,n:'マイング 名產街（東雲堂煎餅・博多風美庵）',d:[0,5],no:'6'},
+   {x:223,y:30,n:'マイング（MING 手信街） 名產街（東雲堂煎餅・博多風美庵）',d:[0,5],no:'6'},
    {x:54,y:38,n:'博多巴士總站（1F 極味や B案）',d:[0],no:'7'},
-   {x:296,y:140,n:'ヨドバシ博多（Lopia 超市）',d:[0],no:'8'},
+   {x:296,y:140,n:'ヨドバシ博多（Yodobashi Hakata）（Lopia 超市）',d:[0],no:'8'},
    {x:298,y:74,n:'オリエンタルホテル福岡（酒店・筑紫口）',d:[0,1,2,3,4,5],no:'宿'}
   ]},
  fuk:{title:'福岡市中心（博多・中洲・天神商場）',decor:`
@@ -898,17 +846,17 @@ const INSETS = {
    <rect x="262" y="88" width="72" height="34" rx="10" fill="#E2F1F7" stroke="#3E3A39" stroke-width="2"/>
    <text x="298" y="110" text-anchor="middle" font-size="12" fill="#3E3A39">博多站</text>`,
   pins:[
-   {x:298,y:84,n:'博多站：麺屋兼虎・アミュプラザ（換餐飲券）・西新初喜',d:[0,5]},
+   {x:298,y:84,n:'博多站：麺屋兼虎・アミュプラザ（AMU Plaza）（換餐飲券）・西新初喜',d:[0,5]},
    {x:320,y:140,n:'酒店（筑紫口）',d:[0,1,2,3,4,5]},
-   {x:232,y:150,n:'博多運河城（キャナルシティ博多）',d:[2]},
+   {x:232,y:150,n:'キャナルシティ博多（博多運河城）',d:[2]},
    {x:214,y:80,n:'焼肉 大東園 本店',d:[2]},
    {x:178,y:44,n:'中洲川端站',d:[2]},
    {x:160,y:66,n:'福博であい橋',d:[2]},
-   {x:124,y:46,n:'天神中央公園：聖誕馬戲／アクロス福岡 B2F ひらお',d:[1,2]},
+   {x:124,y:46,n:'天神中央公園：聖誕馬戲／アクロス福岡（ACROS Fukuoka） B2F ひらお',d:[1,2]},
    {x:92,y:58,n:'聖誕市集（福岡市役所西側廣場）',d:[2]},
-   {x:60,y:110,n:'天神地下街（RINGO・BAKE）・ミーナ天神（Seria 6F/LOFT 4F/GU 3F/UNIQLO 1-2F）',d:[1,2]},
-   {x:84,y:126,n:'イオンショッパーズ福岡（ミーナ隔籬・2F 無印良品・B1 大型超市）',d:[2]},
-   {x:40,y:66,n:'福岡PARCO：シンシン（後備）',d:[2]},
+   {x:60,y:110,n:'天神地下街（Tenjin Underground Mall）（RINGO・BAKE）・ミーナ天神（Mina Tenjin）（Seria 6F/LOFT 4F/GU 3F/UNIQLO 1-2F）',d:[1,2]},
+   {x:84,y:126,n:'イオンショッパーズ福岡（AEON Shoppers Fukuoka）（ミーナ隔籬・2F 無印良品・B1 大型超市）',d:[2]},
+   {x:40,y:66,n:'福岡PARCO（Fukuoka PARCO）：シンシン（後備）',d:[2]},
    {x:88,y:170,n:'やきとり 六三四（渡辺通）',d:[1]}
   ]},
  moji:{title:'門司港散步路線（3 館通行證）',decor:`
@@ -941,7 +889,7 @@ const INSETS = {
    <rect x="98" y="94" width="34" height="30" rx="4" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/>
    <path d="M94 96l21-14 21 14Z" fill="#F2A497" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/>`,
   pins:[
-   {x:42,y:96,n:'THE OUTLETS 北九州・イオンモール（スペースワールド站）',d:[4],no:'買'},
+   {x:42,y:96,n:'THE OUTLETS 北九州・イオンモール（AEON Mall）（スペースワールド站）',d:[4],no:'買'},
    {x:84,y:44,n:'西小倉站',d:[4]},
    {x:115,y:84,n:'小倉城・小倉城庭園',d:[4]},
    {x:190,y:118,n:'聖誕市集（市役所北側・紫川親水廣場）',d:[4]},
@@ -1300,14 +1248,49 @@ function isNow(i, it){
   return m >= s && m < e;
 }
 let detailsOpen = store.get('fuk2026-detopen', false);
+
+const DINING = [["兼虎", "3.53", "https://tabelog.com/fukuoka/A4001/A400101/40055658/", "每日 09:30–22:00；22:00 前排隊", "", ""], ["肉いち", "3.27", "https://tabelog.com/fukuoka/A4001/A400101/40025525/", "每日 16:00–翌日 00:00；最後點餐 23:30；元旦休息", "", ""], ["極味や", "3.37", "https://tabelog.com/fukuoka/A4001/A400101/40039167/", "每日 11:00–22:00；約 20:00 截止排隊，視乎人龍可能提早；不定休", "", ""], ["若松屋", "3.56", "https://tabelog.com/fukuoka/A4008/A400806/40000145/", "11:00–15:30（14:30 截止登記）、17:00–19:45（最後點餐 19:00）；逢星期三及每月第 1、3 個星期二休息，公眾假期例外", "", "https://wakamatuya.com/access/"], ["六三四", "3.50", "https://tabelog.com/fukuoka/A4001/A400103/40032880/peripheral_map/", "星期一至五 17:00–翌日 00:00；星期六 16:00–翌日 00:00；星期日 16:00–23:00；不定休", "", ""], ["大東園", "3.58", "https://tabelog.com/fukuoka/A4001/A400101/40001664/", "星期四 11:30–14:30、16:00–23:00；其他日子 11:30–23:00；新年休息", "", ""], ["ひらお", "3.67", "https://tabelog.com/fukuoka/A4001/A400103/40049747/", "每日 10:30–20:30；最後點餐 20:00；不定休（主要係年末年初），19:30 前到較穩陣", "", ""], ["シンシン", "3.46", "https://tabelog.com/fukuoka/A4001/A400103/40056500/", "福岡 PARCO 店：每日 11:00–23:00；最後點餐 22:30", "", ""], ["プリンセスピピ門司港", "3.43", "https://tabelog.com/fukuoka/A4004/A400501/40003136/", "星期一 11:00–15:00；星期二至日及公眾假期 11:00–20:30；不定休", "北九州市門司区西海岸1-4-7", ""], ["ベアーフルーツ（BEAR FRUITS）", "3.49", "https://tabelog.com/fukuoka/A4004/A400501/40003315/", "星期一至五、公眾假期及翌日 11:00–21:00；星期六、日及假期前夕 11:00–22:00", "北九州市門司区西海岸1-4-7 門司港センタービル 1F", ""], ["ミルクホール門司港（MILKHALL MOJIKO）", "3.48", "https://tabelog.com/fukuoka/A4004/A400501/40053119/", "星期日至四 10:00–20:00；星期五、六 10:00–21:00；最後點餐為關門前 30 分鐘", "北九州市門司区西海岸1-4-3 日産船舶ビル 1F", ""], ["天宮", "3.18", "https://tabelog.com/fukuoka/A4004/A400403/40064366/", "12 月 11:00–19:00；最後點餐 18:30；星期二休息（公眾假期除外）", "", "https://www.sarakurayama-cablecar.co.jp/restaurant/"], ["ぎょらん亭", "3.54", "https://tabelog.com/fukuoka/A4004/A400401/40052249/dtlmap/", "每日 11:00–翌日 00:00；最後點餐 23:30；不定休", "", ""], ["天善", "3.45", "https://tabelog.com/fukuoka/A4004/A400401/40049837/", "每日 11:00–22:00；臨時休息以店舖為準", "", ""], ["ふじしま", "3.49", "https://tabelog.com/fukuoka/A4004/A400401/40002696/", "星期四休息（12/17 唔適用）；星期一、二 10:00–16:00；星期三、五、六、日 10:00–19:30", "", ""], ["西新初喜", "3.33", "https://selection.tabelog.com/fukuoka/A4001/A400101/40065253/table/", "每日 11:00–15:00（最後點餐 14:00）、17:00–22:00（最後點餐 21:00）；休息日跟 City Dining KUTEN", "", ""], ["和八", "3.40", "https://tabelog.com/fukuoka/A4001/A400101/40052194/", "星期六 11:00–22:00；其他日子 11:00–21:30；休息日跟 JR 博多城", "福岡市博多区博多駅中央街1-1 AMU Plaza Hakata 10F City Dining KUTEN", ""], ["リンゴ", "3.12", "https://tabelog.com/fukuoka/A4001/A400103/40045852/", "每日 09:00–21:00；營業及休息日跟天神地下街", "", ""], ["フルフル 明太子法包", "3.50", "https://tabelog.com/fukuoka/A4001/A400103/40067859/", "星期一、三至日 10:00–20:00；星期二休息", "", ""]];
+function diningHTML(it){
+  const text = [it.t, it.note, ...(it.list || [])].join(' ');
+  const group = it.t.includes('門司港三選一');
+  const rows = group ? DINING.slice(8,11) : DINING.filter(([name]) => text.includes(name));
+  return rows.map(([name,score,url,hours,address,official]) => `<div class="dining-info"><strong>${esc(name)}</strong> · <a href="${esc(url)}" target="_blank" rel="noopener">Tabelog ${score} / 5 ↗</a><br>${esc(hours)}${address ? `<br>${esc(address)} · <a href="${mapLink(address)}" target="_blank" rel="noopener">導航 ↗</a>` : ''}${official ? ` · <a href="${esc(official)}" target="_blank" rel="noopener">官方營業時間 ↗</a>` : ''}</div>`).join('');
+}
+const RAIL = {'博多':'博多','天神':'天神','西鉄福岡':'西鉄福岡(天神)','西鉄福岡（天神）':'西鉄福岡(天神)','西鉄柳川':'西鉄柳川','西鉄二日市':'西鉄二日市','二日市':'西鉄二日市','太宰府':'太宰府','櫛田神社前':'櫛田神社前','天神南':'天神南','中洲川端':'中洲川端','小倉':'小倉(福岡県)','門司港':'門司港','八幡':'八幡(福岡県)','黒崎':'黒崎','スペースワールド':'スペースワールド','西小倉':'西小倉'};
+function transitHTML(it){
+  const t = it.t;
+  const modes = (it.tags || []).map(x => x[0]);
+  const airport = '福岡空港国際線(高速・連絡バス)';
+  const hakataBus = '博多駅前(博多口・高速・連絡バス)';
+  const shuttle = 'https://www.sarakurayama-cablecar.co.jp/shuttlebus/';
+  const overrides = {'福岡空港 → 博多站':[[airport,hakataBus]],'博多站 → 福岡空港':[[hakataBus,airport]],'天神夜逛 → 回博多':[['天神','博多']], '備用':[['スペースワールド','博多']], '往山麓':[['ＪＲ八幡駅(高速・連絡バス)','ケーブルカー山麓駅(高速・連絡バス)',shuttle]], '落山 → JR八幡站':[['展望台(皿倉山)','山麓(皿倉山)'],['ケーブルカー山麓駅(高速・連絡バス)','ＪＲ八幡駅(高速・連絡バス)',shuttle]], '上山':[['山麓(皿倉山)','展望台(皿倉山)']], '柳川接駁':[['御花前','西鉄柳川']]};
+  let legs=overrides[t] || (t.includes('唔去小倉') ? overrides['備用'] : t.includes('搭接駁車') ? overrides['柳川接駁'] : t.includes('山麓站') && modes.includes('bus') ? overrides['往山麓'] : t.includes('上山睇') ? overrides['上山'] : []);
+  if(!legs.length && modes.some(m=>['jr','nishi','subway'].includes(m))){
+    const st=t.split('→').map(x=>RAIL[x.trim().replace(/站$/,'')]);
+    if(st.length>=2 && st.every(Boolean)) legs=st.slice(1).map((x,i)=>[st[i],x]);
+  }
+  return legs.map(([from,to,official])=>{
+    const q=new URLSearchParams({from,to,type:'1',s:'0'});
+    if(modes.includes('jr')) q.set('shin','0');
+    const url='https://transit.yahoo.co.jp/search/result?'+q;
+    return `<a class="transit-now" data-now-from="${esc(from)}" data-now-to="${esc(to)}" href="${esc(url)}" target="_blank" rel="noopener">Yahoo!乗換案内｜而家出發${legs.length>1 ? ' · '+esc(from)+' → '+esc(to) : ''} ↗</a>${official ? ` <a href="${official}" target="_blank" rel="noopener">官方接駁時刻 ↗</a>` : ''}`;
+  }).join(' ');
+}
+document.addEventListener('click', e => {
+  const a=e.target.closest('a.transit-now'); if(!a) return;
+  const tokyo=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const p=Object.fromEntries(tokyo.formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const u=new URL(a.href); for(const [k,v] of Object.entries({y:p.year,m:p.month,d:p.day,hh:p.hour,m1:p.minute[0],m2:p.minute[1]})) u.searchParams.set(k,v);
+  a.href=u.href;
+},true);
+
 function itemHTML(it, idx, day){
   const tags = (it.tags || []).map(tagHTML).join('') + (it.cost ? `<span class="tag cost">${esc(it.cost)}</span>` : '');
   const badges = (it.must ? `<span class="must-badge"><svg aria-hidden="true"><use href="#i-star"/></svg>必去</span>` : '') + (it.ok ? `<span class="ok-badge">✔ 已預約</span>` : '') + (it.bk ? `<span class="bk-badge">後備</span>` : '');
   const now = isNow(day, it);
   const more = (it.list ? `<ul class="tl-list">${it.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '')
     + (it.links ? `<div class="links">${it.links.map(([l,u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join('')}</div>` : '')
-    + (it.alt ? `<div style="font-size:13px;margin-top:6px">其他班次：</div><ul class="alt-list">${it.alt.map(x => { const y = yahooFor(day, it, (/(\d{1,2}:\d{2})/.exec(x) || [])[1] || ''); return `<li>${esc(x)}${y ? ` <a class="yh-mini" href="${y.url}" target="_blank" rel="noopener">查</a>` : ''}</li>`; }).join('')}</ul>` : '');
-  const yh = yahooFor(day, it);
+    + (it.alt ? `<div style="font-size:13px;margin-top:6px">其他班次：</div><ul class="alt-list">${it.alt.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
   const label = it.alt && !it.list ? `其他班次 ${it.alt.length}` : '詳情';
   return `<li class="tl k-${it.k}${it.must ? ' must' : ''}${it.bk ? ' backup' : ''}${now ? ' now' : ''} bounce-in" style="animation-delay:${Math.min(idx,10)*45}ms">
     <div class="tl-time">${esc(it.s || (it.bk ? '後備' : ''))}${it.e ? `<small>${esc(it.e)}</small>` : ''}</div>
@@ -1318,8 +1301,8 @@ function itemHTML(it, idx, day){
       ${tags ? `<div class="tags">${tags}</div>` : ''}
       ${it.note ? `<p class="tl-note">${esc(it.note)}</p>` : ''}
       ${it.addr ? `<div class="addr"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>${esc(it.addr)}</span><a href="${mapLink(it.addr)}" target="_blank" rel="noopener">導航</a></div>` : ''}
-      ${yh ? `<a class="yh-btn" href="${yh.url}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-train"/></svg>Yahoo!乗換案内：${esc(yh.f)} → ${esc(yh.t)}</a>` : ''}
-      ${it.off ? `<div class="links off">${it.off.map(([l,u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join('')}</div>` : ''}
+      ${diningHTML(it)}
+      ${transitHTML(it)}
       ${more ? `<details class="tl-more"${detailsOpen ? ' open' : ''}><summary>${label}<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>${more}</details>` : ''}
     </div>
   </li>`;
@@ -1575,8 +1558,6 @@ const yen = n => (Math.round(n) < 0 ? '-¥' : '¥') + Math.abs(Math.round(n)).to
 const hkd = n => 'HK$' + (Math.round(n * 10) / 10).toLocaleString('en-US', {maximumFractionDigits:1});
 const toJPY = it => it.cur === 'HKD' ? (ex.rate > 0 ? it.amt / ex.rate : 0) : it.amt;
 const netTax = it => (it && it.tr) ? Math.max(0, (+it.tr.tax || 0) - (+it.tr.fee || 0)) : 0;
-const calcFee = (tax, val, mode) => mode === 'pct' ? Math.round(tax * val / 100) : val;
-const feeLabel = tr => tr.feeMode === 'pct' ? `費 ${tr.feeVal}%（${yen(tr.fee)}）` : `費 ${yen(tr.fee)}`;
 const fmtOrig = it => it.cur === 'HKD' ? hkd(it.amt) : yen(it.amt);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2200); }
@@ -1591,15 +1572,15 @@ function updateTaxPrev(){
   $('#fTaxBox').hidden = !on;
   if (!on) return;
   const tax = Math.max(0, parseFloat($('#fTaxAmt').value) || 0);
-  const fee = calcFee(tax, Math.max(0, parseFloat($('#fTaxFee').value) || 0), $('#fTaxFeeMode').value);
+  const fee = Math.max(0, parseFloat($('#fTaxFee').value) || 0);
   const net = Math.max(0, tax - fee);
   const amt = parseFloat($('#fAmt').value) || 0;
   const grossJpy = $('#fCur').value === 'HKD' ? (ex.rate > 0 ? amt / ex.rate : 0) : amt;
   const afterJpy = Math.max(0, grossJpy - net);
-  $('#fTaxPrev').textContent = ($('#fTaxFeeMode').value === 'pct' && fee ? `服務費 ${yen(fee)}｜` : '') + `實收退稅：${yen(net)}（≈ ${hkd(net * ex.rate)}）` + (grossJpy > 0 ? `｜扣稅後淨支出：${yen(afterJpy)}` : '');
+  $('#fTaxPrev').textContent = `實收退稅：${yen(net)}（≈ ${hkd(net * ex.rate)}）` + (grossJpy > 0 ? `｜扣稅後淨支出：${yen(afterJpy)}` : '');
 }
 $('#fTaxOn').addEventListener('change', updateTaxPrev);
-['#fTaxAmt','#fTaxFee','#fAmt','#fCur','#fTaxFeeMode'].forEach(s => { $(s).addEventListener('input', updateTaxPrev); $(s).addEventListener('change', updateTaxPrev); });
+['#fTaxAmt','#fTaxFee','#fAmt','#fCur'].forEach(s => $(s).addEventListener('input', updateTaxPrev));
 document.querySelectorAll('[data-taxq]').forEach(btn => btn.addEventListener('click', () => {
   const amt = parseFloat($('#fAmt').value) || 0;
   if (!(amt > 0)) return toast('請先輸入消費金額');
@@ -1623,7 +1604,7 @@ function resetForm(){
   document.querySelector('input[name=fCat]').checked = true;
   document.querySelector('input[name=fTaxMeth]').checked = true;
   $('#fTaxOn').checked = false; $('#fTaxDone').checked = false;
-  $('#fTaxAmt').value = ''; $('#fTaxFee').value = ''; $('#fTaxFeeMode').value = 'yen';
+  $('#fTaxAmt').value = ''; $('#fTaxFee').value = '';
   updateTaxPrev();
   document.querySelectorAll('#fSplit input').forEach(i => i.checked = true);
   $('#expFormTitle').textContent = '新增一筆'; $('#fSubmit').textContent = '加入';
@@ -1641,8 +1622,7 @@ function startEdit(id){
     $('#fTaxPlat').value = it.tr.plat || 'gb';
     const rm = document.querySelector(`input[name=fTaxMeth][value="${it.tr.meth || 'cash'}"]`); if (rm) rm.checked = true;
     $('#fTaxAmt').value = it.tr.tax ?? '';
-    $('#fTaxFeeMode').value = it.tr.feeMode === 'pct' ? 'pct' : 'yen';
-    $('#fTaxFee').value = it.tr.feeMode === 'pct' ? (it.tr.feeVal ?? '') : (it.tr.fee ?? '');
+    $('#fTaxFee').value = it.tr.fee ?? '';
     $('#fTaxDone').checked = !!it.tr.done;
   } else {
     $('#fTaxOn').checked = false;
@@ -1664,18 +1644,13 @@ $('#expForm').addEventListener('submit', e => {
   let tr = null;
   if ($('#fTaxOn').checked){
     const tax = Math.max(0, parseFloat($('#fTaxAmt').value) || 0);
-    const feeMode = $('#fTaxFeeMode').value === 'pct' ? 'pct' : 'yen';
-    const feeVal = Math.max(0, parseFloat($('#fTaxFee').value) || 0);
-    if (feeMode === 'pct' && feeVal > 100) return toast('服務費百分比唔可以超過 100%');
-    const fee = calcFee(tax, feeVal, feeMode);
+    const fee = Math.max(0, parseFloat($('#fTaxFee').value) || 0);
     if (!(tax > 0)) return toast('請輸入退稅額');
     tr = {
       plat: $('#fTaxPlat').value || 'gb',
       meth: (document.querySelector('input[name=fTaxMeth]:checked') || {}).value || 'cash',
       tax,
       fee,
-      feeMode,
-      feeVal,
       done: $('#fTaxDone').checked
     };
   }
@@ -1804,7 +1779,7 @@ function renderTaxSection(){
       return `<div class="tax-row">
         <button type="button" class="tax-row-info" data-taxedit="${it.id}">
           ${esc(it.t)}（${esc(DAY_NAME[it.day] || it.day)}）
-          <small>${esc(TAX_PLAT_M[tr.plat] || tr.plat)}・${esc(TAX_METH_M[tr.meth] || tr.meth)}・退 ${yen(tr.tax)} − ${feeLabel(tr)} ＝ 實退 ${yen(netV)}</small>
+          <small>${esc(TAX_PLAT_M[tr.plat] || tr.plat)}・${esc(TAX_METH_M[tr.meth] || tr.meth)}・退 ${yen(tr.tax)} − 費 ${yen(tr.fee)} ＝ 實退 ${yen(netV)}</small>
         </button>
         <button type="button" class="tax-stat-btn${tr.done ? ' done' : ''}" data-taxdone="${it.id}">${tr.done ? '✔ 已退稅' : '待退稅'}</button>
       </div>`;
@@ -2014,7 +1989,7 @@ $('#importReplace').addEventListener('click', () => doImport('replace'));
 $('#dlCsv').addEventListener('click', () => {
   if (!ex.items.length) return toast('仲未有紀錄');
   const q = v => `"${String(v).replace(/"/g, '""')}"`;
-  const rows = [['日期','項目','類別','金額','貨幣','折合日圓','折合港幣','付款人','分攤人數','分攤給','退稅平台','退稅方式','退稅額（日圓）','服務費計法','服務費（日圓）','實退（日圓）','退稅狀態']];
+  const rows = [['日期','項目','類別','金額','貨幣','折合日圓','折合港幣','付款人','分攤人數','分攤給','退稅平台','退稅方式','退稅額（日圓）','服務費（日圓）','實退（日圓）','退稅狀態']];
   const order = EXP_DAYS.map(d => d.v);
   [...ex.items].sort((a, b) => order.indexOf(a.day) - order.indexOf(b.day)).forEach(it => {
     const j = toJPY(it), tr = it.tr;
@@ -2022,7 +1997,7 @@ $('#dlCsv').addEventListener('click', () => {
       DAY_NAME[it.day] || it.day, it.t, (CAT[it.cat] || CAT.other).n, it.amt, it.cur === 'HKD' ? '港幣' : '日圓',
       Math.round(j), (j * ex.rate).toFixed(1), it.payer, it.split.length, it.split.join('、'),
       tr ? (TAX_PLAT_M[tr.plat] || tr.plat) : '', tr ? (TAX_METH_M[tr.meth] || tr.meth) : '',
-      tr ? Math.round(tr.tax || 0) : '', tr ? (tr.feeMode === 'pct' ? tr.feeVal + '%' : '定額') : '', tr ? Math.round(tr.fee || 0) : '', tr ? Math.round(netTax(it)) : '',
+      tr ? Math.round(tr.tax || 0) : '', tr ? Math.round(tr.fee || 0) : '', tr ? Math.round(netTax(it)) : '',
       tr ? (tr.done ? '已退稅' : '待退稅') : ''
     ]);
   });
@@ -2058,9 +2033,9 @@ async function flush(){
     while (queue.length){
       setStatus('同步中…', 'var(--yama-l)');
       const d = await (await fetch(SYNC_URL, {method:'POST', body:JSON.stringify(queue[0])})).json();
-      if (d.error) throw new Error(d.error);
+      if (!validSyncReply(d)) throw new Error(d.error || 'Invalid sync response');
       queue.shift(); saveQ();
-      if (!queue.length) applyRemote(d);
+      if (!queue.length) applyRemote(d, true);
     }
     setStatus('☁ 已同步 ' + hhmm(), 'var(--take-l)');
   } catch(e) { setStatus('離線・' + queue.length + ' 項待上載', 'var(--coral-l)'); }
@@ -2069,11 +2044,12 @@ async function flush(){
 async function pull(){
   if (!SYNC_URL) return;
   if (queue.length) return flush();
-  try { const d = await (await fetch(withT(SYNC_URL))).json(); if (!d.ok) throw 0; applyRemote(d); setStatus('☁ 已同步 ' + hhmm(), 'var(--take-l)'); }
+  try { const d = await readSync(SYNC_URL); if (applyRemote(d) === false) { setStatus('雲端回傳空白，已保留本機紀錄', 'var(--coral-l)'); return; } setStatus('☁ 已同步 ' + hhmm(), 'var(--take-l)'); }
   catch(e) { setStatus('離線', 'var(--coral-l)'); }
 }
-function applyRemote(d){
+function applyRemote(d, allowEmpty=false){
   if (queue.length || !d || !d.ok) return;
+  if (!d.items.length && ex.items.length && !allowEmpty) return false;
   ex.items = d.items;
   if (d.kv.people){ try { ex.people = JSON.parse(d.kv.people); } catch(e) {} }
   if (+d.kv.rate > 0) ex.rate = +d.kv.rate;
@@ -2089,25 +2065,38 @@ function applyRemote(d){
   if (editId && !ex.items.some(x => x.id === editId)) resetForm();
   fillPeople(true); renderExp(); listUpdaters.forEach(f => f());
 }
+const validSyncReply = d => !!d?.ok && Array.isArray(d.items) && !!d.kv && typeof d.kv === 'object' && d.items.every(it => it && typeof it === 'object' && Array.isArray(it.split));
+async function readSync(url){
+  const response = await fetch(withT(url), {cache:'no-store'});
+  if (!response.ok) throw new Error('HTTP '+response.status);
+  const d=await response.json();
+  if (!validSyncReply(d)) throw new Error('Invalid sync data');
+  return d;
+}
 async function connect(url){
   url = (url || '').trim();
   if (!url){ SYNC_URL = ''; try { localStorage.removeItem('fuk2026-sync'); } catch(e) {} setStatus('未連接'); toast('已中斷雲端同步'); return; }
-  if (!/^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1))/.test(url)) return toast('網址要以 https:// 開頭');
+  let parsed;
+  try { parsed = new URL(url); } catch(e) { return toast('請貼返舊版用緊嘅 Apps Script /exec 網址'); }
+  if (parsed.origin !== 'https://script.google.com' || !/^\/macros\/s\/[\w-]+\/exec\/?$/.test(parsed.pathname)) return toast('請用舊版嘅 Apps Script /exec 網址，唔係 Google 試算表分享連結');
+  if (flushing || (queue.length && url !== SYNC_URL)) return toast('舊連線仲有待上載紀錄，請先喺舊連線同步或匯出備份');
+  const previous = SYNC_URL;
   setStatus('連接中…', 'var(--yama-l)');
   try {
-    const d = await (await fetch(withT(url))).json();
-    if (!d.ok) throw 0;
-    SYNC_URL = url; try { localStorage.setItem('fuk2026-sync', url); } catch(e) {}
+    const d = await readSync(url);
+    if (!d.items.length && ex.items.length && !queue.length) throw new Error('empty');
+    if (previous !== url && ex.items.some(it => !d.items.some(remote => remote.id === it.id))) throw new Error('local');
+    SYNC_URL = url;
+    try { localStorage.setItem('fuk2026-sync', url); } catch(e) {}
     $('#syncUrl').value = url;
-    const remoteEmpty = !d.items.length && !d.kv.people;
-    const localHas = ex.items.length || ex.people.length > 1 || Object.values(checks).some(Boolean);
-    if (remoteEmpty && localHas){
-      cloud('replace', {items:ex.items});
-      const taxPairs = ex.items.filter(it => it.tr).map(it => ['tax:' + it.id, JSON.stringify(it.tr)]);
-      cloud('kv', {pairs:[['people', JSON.stringify(ex.people)], ['rate', String(ex.rate)], ...Object.entries(checks).map(([k, v]) => ['chk:' + k, v ? '1' : '0']), ...taxPairs]});
-      toast('已連接，並把你的紀錄上載到雲端');
-    } else { applyRemote(d); setStatus('☁ 已同步 ' + hhmm(), 'var(--take-l)'); toast('已連接雲端'); }
-  } catch(e) { setStatus('連接失敗', 'var(--coral-l)'); toast('連接失敗，請檢查網址及部署設定'); }
+    if (queue.length) return flush();
+    applyRemote(d);
+    setStatus('☁ 已同步 '+hhmm(), 'var(--take-l)');
+    toast('已連接舊試算表');
+  } catch(e) {
+    const msg = ['empty','local'].includes(e.message) ? '保留本機記帳：雲端未見部分紀錄，請先匯出備份及核對舊表網址' : '未能讀取舊表，請檢查 /exec 網址及 Apps Script 部署權限';
+    setStatus('未能連接', 'var(--coral-l)'); toast(msg);
+  }
 }
 $('#syncUrl').value = SYNC_URL;
 $('#syncSave').addEventListener('click', () => connect($('#syncUrl').value));
