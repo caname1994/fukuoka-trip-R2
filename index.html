@@ -484,7 +484,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
           <summary><svg style="width:22px;height:22px" aria-hidden="true"><use href="#w-pcloud"/></svg><span class="grow">天氣預報</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
           <div class="inner">
             <div class="wx-strip" id="wxStrip" aria-label="每日天氣預報"></div>
-            <p class="wx-note" id="wxNote">天氣預報載入中…</p>
+            <p class="wx-note" id="wxNote" role="status">撳「更新天氣」先會上網查預報。</p>
             <div class="wx-links">
               <a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=400000" target="_blank" rel="noopener">日本氣象廳 ↗</a>
               <a href="https://www.accuweather.com/zh/jp/fukuoka-shi/226391/daily-weather-forecast/226391" target="_blank" rel="noopener">AccuWeather 福岡 ↗</a>
@@ -677,8 +677,8 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
     </div></details>
     <details class="fold card" data-key="expsync" style="padding:0;margin-bottom:16px;background:var(--mizu-l)"><summary><span class="grow">雲端同步設定</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner">
       <label class="field">舊 Google 試算表嘅 Apps Script 網頁應用程式網址（/exec）<input type="text" id="syncUrl" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></label>
-      <div class="form-btns"><button class="btn blue" type="button" id="syncSave">連接</button><button class="btn ghost" type="button" id="syncNow">立即同步</button><button class="btn" type="button" id="syncInvite">分享邀請連結</button></div>
-      <p class="share-note">連接後，記帳、退稅、成員、匯率同所有打勾清單都會存喺 Google 試算表，大家一齊編輯（約 20 秒自動更新）。冇網絡時會先存喺手機。清空網址再按「連接」即可中斷。</p>
+      <div class="form-btns"><button class="btn blue" type="button" id="syncSave">連接並讀取</button><button class="btn ghost" type="button" id="syncNow">立即同步</button><button class="btn" type="button" id="syncInvite">分享邀請連結</button></div>
+      <p class="share-note">撳「加入」會先儲存喺手機；已連接 Google 試算表而且有網絡時，只即時上載新嗰筆同相關退稅資料，唔會匯入其他帳目。撳「立即同步」先會上載待處理改動，再讀取雲端紀錄。修改、刪除同清單改動仍然等你手動同步；冇背景同步。首次設定請撳「連接並讀取」。如要中斷連接，先同步待上載紀錄，再清空網址並撳「連接並讀取」。</p>
     </div></details>
     <details class="fold card" data-key="expshare" style="padding:0;margin-bottom:16px;background:var(--coral-l)"><summary><span class="grow">分享・匯入・下載</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner">
       <div class="btn-row"><button class="btn" type="button" id="shareText">分享文字摘要</button><button class="btn blue" type="button" id="shareCode">分享記帳碼</button><button class="btn green" type="button" id="dlCsv">下載試算表檔</button></div>
@@ -1205,12 +1205,17 @@ function renderWxStrip(){
     else if (hasJma && hasFb) note = `${tm}・已出日子跟日本氣象廳；標「未出」日子暫用後備預報（可開 AccuWeather 對照）`;
     else note = `${tm}・日本氣象廳未出到行程日數（約 7 日內更新），暫用後備預報（可開 AccuWeather 對照）`;
   }
-  $('#wxNote').textContent = note;
+  $('#wxNote').textContent = (t ? '上次儲存：' + note : '未有已儲存嘅預報。') + ' 撳「更新天氣」先會上網更新。';
 }
 $('#wxStrip').addEventListener('click', e => { const b = e.target.closest('.wx-day'); if (!b) return; openSection('days'); select(+b.dataset.i, true); $('#days').scrollIntoView({behavior:smooth()}); });
-$('#wxRefresh').addEventListener('click', () => { toast('更新天氣預報中…'); loadWx(true); });
-async function loadWx(force){
-  if (!force && WX && Date.now() - WX._t < 3 * 36e5) return;
+$('#wxRefresh').addEventListener('click', async () => {
+  const btn = $('#wxRefresh');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  $('#wxNote').textContent = '更新天氣預報中…';
+  try { await loadWx(); } finally { btn.disabled = false; }
+});
+async function loadWx(){
   const out = {_v:2, _t:Date.now(), jma:{F:{},K:{}}, om:{}};
   try {
     const r = await fetch('https://www.jma.go.jp/bosai/forecast/data/forecast/400000.json');
@@ -1228,14 +1233,16 @@ async function loadWx(force){
       }
     } catch(e) {}
   }
-  if (Object.keys(out.jma.F).length || Object.keys(out.om).length){
+  const received = Object.keys(out.jma.F).length || Object.keys(out.jma.K).length || Object.values(out.om).some(v => v?.time?.length);
+  if (received){
     WX = out; store.set('fuk2026-wx', WX);
   }
   renderWxStrip(); renderDay(curDay, false);
+  if (!received) $('#wxNote').textContent += ' 今次未能更新，保留原有資料。';
 }
 function wxCard(i){
   const w = wxFor(i), loc = WX_LOC[DAYS[i].wx];
-  if (!w) return `<div class="wx-card"><svg aria-hidden="true"><use href="#w-na"/></svg><div><span class="wt">${loc.n}天氣：未有預報</span><br>日本氣象廳約 7 日內更新・可先睇 <a href="${loc.accu}" target="_blank" rel="noopener">AccuWeather ↗</a></div></div>`;
+  if (!w) return `<div class="wx-card"><svg aria-hidden="true"><use href="#w-na"/></svg><div><span class="wt">${loc.n}天氣：未有預報</span><br>未下載或未有當日預報，請喺首頁撳「更新天氣」；亦可睇 <a href="${loc.accu}" target="_blank" rel="noopener">AccuWeather ↗</a></div></div>`;
   const tips = {1:'柳川遊船有雨具提供，記得帶摺遮。',2:'聖誕馬戲雨天會取消，可以考慮改 12/14 晚上 20:15 場。',3:'皿倉山雲多可能睇唔清夜景，上山前喺山麓站望下。'};
   const warn = (w.pop != null && w.pop >= 50) ? `<div class="wx-warn">☂ 降雨機會 ${w.pop}%：${tips[i] || '記得帶摺遮。'}</div>` : '';
   const srcTag = w.src === 'jma'
@@ -1384,7 +1391,7 @@ buildTabs();
   if (idx < 0){ idx = 0; try { const s = sessionStorage.getItem('fuk2026-day'); if (s !== null) idx = +s; } catch(e) {} }
   renderDay(idx, false);
 })();
-renderWxStrip(); loadWx(false);
+renderWxStrip();
 setInterval(() => { if (tripDayIndex() === curDay && !document.activeElement.closest?.('#dayPanel')) renderDay(curDay, false); }, 60000);
 
 /* ===================== 總覽地圖 ===================== */
@@ -1671,6 +1678,7 @@ $('#expForm').addEventListener('submit', e => {
   }
   const data = {day:$('#fDay').value, t:$('#fTitle').value.trim() || '未命名', amt, cur:$('#fCur').value, cat:(document.querySelector('input[name=fCat]:checked') || {}).value || 'other', payer:$('#fPayer').value, split};
   let item = editId && ex.items.find(x => x.id === editId);
+  const isNew = !item;
   if (item){
     Object.assign(item, data);
     if (tr) item.tr = tr; else delete item.tr;
@@ -1682,9 +1690,10 @@ $('#expForm').addEventListener('submit', e => {
     toast('已加入 ' + fmtOrig(data));
   }
   saveEx();
-  cloud('upsert', {items:[item]});
-  cloud('kv', {pairs:[['tax:' + item.id, item.tr ? JSON.stringify(item.tr) : '']]});
+  const edits = [cloud('upsert', {items:[item]})];
+  if (!isNew || item.tr) edits.push(cloud('kv', {pairs:[['tax:' + item.id, item.tr ? JSON.stringify(item.tr) : '']]}));
   resetForm(); renderExp();
+  if (isNew && edits[0]) uploadNewExpense(edits);
 });
 $('#fCancel').addEventListener('click', () => { resetForm(); renderExp(); });
 $('#fDelete').addEventListener('click', () => {
@@ -1711,7 +1720,7 @@ $('#peopleList').addEventListener('click', e => {
 $('#expRate').value = ex.rate;
 $('#expRate').addEventListener('input', () => {
   const v = parseFloat($('#expRate').value);
-  if (v > 0){ ex.rate = v; saveEx(); renderExp(); clearTimeout(window._rt); window._rt = setTimeout(() => cloud('kv', {pairs:[['rate', String(ex.rate)]]}), 800); }
+  if (v > 0){ ex.rate = v; saveEx(); renderExp(); cloud('kv', {pairs:[['rate', String(ex.rate)]]}); }
 });
 function balances(){
   const b = Object.fromEntries(ex.people.map(p => [p, {paid:0, share:0}]));
@@ -2036,25 +2045,69 @@ let queue = [];
 try { queue = JSON.parse(localStorage.getItem('fuk2026-queue') || '[]'); } catch(e) {}
 const saveQ = () => { try { localStorage.setItem('fuk2026-queue', JSON.stringify(queue)); } catch(e) {} };
 let flushing = false;
+let immediateUploads = Promise.resolve();
 const hhmm = () => new Date().toTimeString().slice(0, 5);
 const withT = u => u + (u.includes('?') ? '&' : '?') + 't=' + Date.now();
 function setStatus(t, c){ const el = $('#syncStatus'); el.textContent = t; el.style.background = c || 'var(--paper)'; }
-function cloud(op, data){ if (!SYNC_URL) return; queue.push(Object.assign({op}, data || {})); saveQ(); flush(); }
+function pendingStatus(){
+  if (queue.length) setStatus(queue.length + ' 項待同步', 'var(--yama-l)');
+  else setStatus(SYNC_URL ? '手動同步' : '未連接');
+}
+function cloud(op, data){
+  if (!SYNC_URL) return;
+  const entry = JSON.parse(JSON.stringify({op, ...(data || {})}));
+  queue.push(entry); saveQ();
+  if (!flushing) pendingStatus();
+  return entry;
+}
+async function postSync(url, op){
+  const response = await fetch(url, {method:'POST', body:JSON.stringify(op), signal:AbortSignal.timeout(15000)});
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  const d = await response.json();
+  if (!validSyncReply(d)) throw new Error(d?.error || 'Invalid sync response');
+  return d;
+}
+function uploadNewExpense(entries){
+  if ($('#syncNow').disabled || flushing || navigator.onLine === false || queue.some(op => op.op === 'clear' || op.op === 'replace')) return;
+  const url = SYNC_URL;
+  immediateUploads = immediateUploads.then(async () => {
+    if (SYNC_URL !== url || navigator.onLine === false) return;
+    try {
+      setStatus('上載新開支…', 'var(--yama-l)');
+      for (const entry of entries){
+        if (!queue.includes(entry)) continue;
+        await postSync(url, entry);
+        queue.splice(queue.indexOf(entry), 1); saveQ();
+      }
+      if (queue.length) pendingStatus();
+      else setStatus('新開支已上載 ' + hhmm(), 'var(--take-l)');
+      toast('新開支已上載');
+    } catch(e) {
+      setStatus(queue.length + ' 項待同步', 'var(--coral-l)');
+      toast('已存喺手機；請撳「立即同步」重試上載');
+    }
+  });
+}
 function syncPeople(){ cloud('kv', {pairs:[['people', JSON.stringify(ex.people)]]}); }
 async function flush(){
   if (!SYNC_URL || flushing) return;
   flushing = true;
   try {
-    while (queue.length){
+    let remaining = queue.length;
+    while (remaining-- > 0 && queue.length){
       setStatus('同步中…', 'var(--yama-l)');
-      const d = await (await fetch(SYNC_URL, {method:'POST', body:JSON.stringify(queue[0])})).json();
-      if (!validSyncReply(d)) throw new Error(d.error || 'Invalid sync response');
+      await postSync(SYNC_URL, queue[0]);
       queue.shift(); saveQ();
-      if (!queue.length) applyRemote(d, true);
     }
-    setStatus('☁ 已同步 ' + hhmm(), 'var(--take-l)');
-  } catch(e) { setStatus('離線・' + queue.length + ' 項待上載', 'var(--coral-l)'); }
-  flushing = false;
+    if (queue.length) pendingStatus();
+    else {
+      const d = await readSync(SYNC_URL);
+      if (queue.length) { pendingStatus(); return; }
+      applyRemote(d, true);
+      setStatus('☁ 已同步 ' + hhmm(), 'var(--take-l)');
+    }
+  } catch(e) { setStatus('同步未完成・' + queue.length + ' 項待上載', 'var(--coral-l)'); }
+  finally { flushing = false; }
 }
 async function pull(){
   if (!SYNC_URL) return;
@@ -2090,6 +2143,7 @@ async function readSync(url){
 }
 async function connect(url){
   url = (url || '').trim();
+  if (!url && queue.length) return toast('仲有待上載紀錄，請先同步');
   if (!url){ SYNC_URL = ''; try { localStorage.removeItem('fuk2026-sync'); } catch(e) {} setStatus('未連接'); toast('已中斷雲端同步'); return; }
   let parsed;
   try { parsed = new URL(url); } catch(e) { return toast('請貼返舊版用緊嘅 Apps Script /exec 網址'); }
@@ -2114,22 +2168,27 @@ async function connect(url){
   }
 }
 $('#syncUrl').value = SYNC_URL;
-$('#syncSave').addEventListener('click', () => connect($('#syncUrl').value));
-$('#syncNow').addEventListener('click', () => SYNC_URL ? pull() : toast('請先貼上網址並連接'));
+async function runSyncButton(action){
+  const buttons = [$('#syncSave'), $('#syncNow')];
+  if (buttons.some(btn => btn.disabled)) return;
+  buttons.forEach(btn => btn.disabled = true);
+  try { await immediateUploads; await action(); } finally { buttons.forEach(btn => btn.disabled = false); }
+}
+$('#syncSave').addEventListener('click', () => runSyncButton(() => connect($('#syncUrl').value)));
+$('#syncNow').addEventListener('click', () => runSyncButton(() => SYNC_URL ? pull() : toast('請先貼上網址並撳「連接並讀取」')));
 $('#syncInvite').addEventListener('click', () => {
   if (!SYNC_URL) return toast('請先連接雲端');
   if (location.protocol === 'file:') return toast('請先把網頁放上網，邀請連結先用得到');
   shareOrCopy('福岡之旅（一齊記帳、打勾）：\n' + location.href.split('#')[0] + '#sync=' + encodeURIComponent(SYNC_URL), '福岡之旅', '已複製邀請連結');
 });
+pendingStatus();
 if (location.hash.startsWith('#sync=')){
-  const u = decodeURIComponent(location.hash.slice(6));
+  try { $('#syncUrl').value = decodeURIComponent(location.hash.slice(6)); } catch(e) {}
   history.replaceState(null, '', location.pathname + location.search);
-  connect(u);
-} else if (SYNC_URL){ setStatus('連接中…', 'var(--yama-l)'); pull(); }
-else if (/^#p-\w+/.test(location.hash)){ history.replaceState(null, '', location.pathname + location.search); }
-setInterval(() => { if (document.visibilityState === 'visible') pull(); }, 20000);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pull(); });
-window.addEventListener('online', flush);
+  setStatus('邀請已載入・撳掣連接', 'var(--yama-l)');
+} else if (/^#p-\w+/.test(location.hash)){
+  history.replaceState(null, '', location.pathname + location.search);
+}
 
 const links = [...document.querySelectorAll('.nav-links a')];
 const spy = new IntersectionObserver(entries => {
