@@ -390,6 +390,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 @media (min-width:640px){.flights{grid-template-columns:1fr 1fr}.hero h1{font-size:36px}.tools{grid-template-columns:repeat(6,1fr)}}
 
 .dining-info{font-size:.875rem;line-height:1.55;border-left:3px solid var(--take);padding:4px 8px;margin:6px 0}.transit-now{display:inline-block;font-size:.875rem;margin:5px 5px 5px 0;padding:3px 8px;background:var(--mizu-l);border:1px solid;border-radius:8px}
+.fee-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.fee-row select{min-width:0;width:100%}
 </style>
 </head>
 <body>
@@ -647,7 +648,13 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
             <button type="button" data-taxq="8">自動計 8% 稅</button>
           </div>
           <div class="row2">
-            <label class="field">服務費（¥）<input type="number" id="fTaxFee" min="0" step="any" inputmode="decimal" placeholder="手動輸入，例如 155"></label>
+            <div class="field">服務費
+              <div class="fee-row">
+                <input type="number" id="fTaxFee" min="0" step="any" inputmode="decimal" placeholder="例如 155 或 15" aria-label="服務費">
+                <select id="fTaxFeeMode" aria-label="服務費單位"><option value="yen">日圓 ¥</option><option value="pct">% 退稅額</option></select>
+              </div>
+            </div>
+            <div class="field"><span>退稅狀態</span><div class="pills"><label class="pill"><input type="checkbox" id="fTaxDone"><span>已收到退稅</span></label></div></div>
             <div class="field"><span>退稅狀態</span><div class="pills"><label class="pill"><input type="checkbox" id="fTaxDone"><span>已收到退稅</span></label></div></div>
           </div>
           <div class="field"><span>退稅方式</span><div class="pills" id="fTaxMeth"></div></div>
@@ -1558,6 +1565,8 @@ const yen = n => (Math.round(n) < 0 ? '-¥' : '¥') + Math.abs(Math.round(n)).to
 const hkd = n => 'HK$' + (Math.round(n * 10) / 10).toLocaleString('en-US', {maximumFractionDigits:1});
 const toJPY = it => it.cur === 'HKD' ? (ex.rate > 0 ? it.amt / ex.rate : 0) : it.amt;
 const netTax = it => (it && it.tr) ? Math.max(0, (+it.tr.tax || 0) - (+it.tr.fee || 0)) : 0;
+const calcFee = (tax, val, mode) => mode === 'pct' ? Math.round(tax * val / 100) : val;
+const feeLabel = tr => tr.feeMode === 'pct' ? `費 ${tr.feeVal}%（${yen(tr.fee)}）` : `費 ${yen(tr.fee)}`;
 const fmtOrig = it => it.cur === 'HKD' ? hkd(it.amt) : yen(it.amt);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2200); }
@@ -1572,15 +1581,15 @@ function updateTaxPrev(){
   $('#fTaxBox').hidden = !on;
   if (!on) return;
   const tax = Math.max(0, parseFloat($('#fTaxAmt').value) || 0);
-  const fee = Math.max(0, parseFloat($('#fTaxFee').value) || 0);
+  const fee = calcFee(tax, Math.max(0, parseFloat($('#fTaxFee').value) || 0), $('#fTaxFeeMode').value);
   const net = Math.max(0, tax - fee);
   const amt = parseFloat($('#fAmt').value) || 0;
   const grossJpy = $('#fCur').value === 'HKD' ? (ex.rate > 0 ? amt / ex.rate : 0) : amt;
   const afterJpy = Math.max(0, grossJpy - net);
-  $('#fTaxPrev').textContent = `實收退稅：${yen(net)}（≈ ${hkd(net * ex.rate)}）` + (grossJpy > 0 ? `｜扣稅後淨支出：${yen(afterJpy)}` : '');
+  $('#fTaxPrev').textContent = ($('#fTaxFeeMode').value === 'pct' && fee ? `服務費 ${yen(fee)}｜` : '') + `實收退稅：${yen(net)}（≈ ${hkd(net * ex.rate)}）` + (grossJpy > 0 ? `｜扣稅後淨支出：${yen(afterJpy)}` : '');
 }
 $('#fTaxOn').addEventListener('change', updateTaxPrev);
-['#fTaxAmt','#fTaxFee','#fAmt','#fCur'].forEach(s => $(s).addEventListener('input', updateTaxPrev));
+['#fTaxAmt','#fTaxFee','#fAmt','#fCur','#fTaxFeeMode'].forEach(s => { $(s).addEventListener('input', updateTaxPrev); $(s).addEventListener('change', updateTaxPrev); });
 document.querySelectorAll('[data-taxq]').forEach(btn => btn.addEventListener('click', () => {
   const amt = parseFloat($('#fAmt').value) || 0;
   if (!(amt > 0)) return toast('請先輸入消費金額');
@@ -1604,7 +1613,7 @@ function resetForm(){
   document.querySelector('input[name=fCat]').checked = true;
   document.querySelector('input[name=fTaxMeth]').checked = true;
   $('#fTaxOn').checked = false; $('#fTaxDone').checked = false;
-  $('#fTaxAmt').value = ''; $('#fTaxFee').value = '';
+  $('#fTaxAmt').value = ''; $('#fTaxFee').value = ''; $('#fTaxFeeMode').value = 'yen';
   updateTaxPrev();
   document.querySelectorAll('#fSplit input').forEach(i => i.checked = true);
   $('#expFormTitle').textContent = '新增一筆'; $('#fSubmit').textContent = '加入';
@@ -1622,11 +1631,12 @@ function startEdit(id){
     $('#fTaxPlat').value = it.tr.plat || 'gb';
     const rm = document.querySelector(`input[name=fTaxMeth][value="${it.tr.meth || 'cash'}"]`); if (rm) rm.checked = true;
     $('#fTaxAmt').value = it.tr.tax ?? '';
-    $('#fTaxFee').value = it.tr.fee ?? '';
+    $('#fTaxFeeMode').value = it.tr.feeMode === 'pct' ? 'pct' : 'yen';
+    $('#fTaxFee').value = it.tr.feeMode === 'pct' ? (it.tr.feeVal ?? '') : (it.tr.fee ?? '');
     $('#fTaxDone').checked = !!it.tr.done;
   } else {
     $('#fTaxOn').checked = false;
-    $('#fTaxAmt').value = ''; $('#fTaxFee').value = ''; $('#fTaxDone').checked = false;
+    $('#fTaxAmt').value = ''; $('#fTaxFee').value = ''; $('#fTaxFeeMode').value = 'yen'; $('#fTaxDone').checked = false;
   }
   updateTaxPrev();
   $('#expFormTitle').textContent = '修改紀錄'; $('#fSubmit').textContent = '儲存';
@@ -1644,13 +1654,18 @@ $('#expForm').addEventListener('submit', e => {
   let tr = null;
   if ($('#fTaxOn').checked){
     const tax = Math.max(0, parseFloat($('#fTaxAmt').value) || 0);
-    const fee = Math.max(0, parseFloat($('#fTaxFee').value) || 0);
+    const feeMode = $('#fTaxFeeMode').value === 'pct' ? 'pct' : 'yen';
+    const feeVal = Math.max(0, parseFloat($('#fTaxFee').value) || 0);
+    if (feeMode === 'pct' && feeVal > 100) return toast('服務費百分比唔可以超過 100%');
+    const fee = calcFee(tax, feeVal, feeMode);
     if (!(tax > 0)) return toast('請輸入退稅額');
     tr = {
       plat: $('#fTaxPlat').value || 'gb',
       meth: (document.querySelector('input[name=fTaxMeth]:checked') || {}).value || 'cash',
       tax,
       fee,
+      feeMode,
+      feeVal,
       done: $('#fTaxDone').checked
     };
   }
@@ -1779,7 +1794,7 @@ function renderTaxSection(){
       return `<div class="tax-row">
         <button type="button" class="tax-row-info" data-taxedit="${it.id}">
           ${esc(it.t)}（${esc(DAY_NAME[it.day] || it.day)}）
-          <small>${esc(TAX_PLAT_M[tr.plat] || tr.plat)}・${esc(TAX_METH_M[tr.meth] || tr.meth)}・退 ${yen(tr.tax)} − 費 ${yen(tr.fee)} ＝ 實退 ${yen(netV)}</small>
+          <small>${esc(TAX_PLAT_M[tr.plat] || tr.plat)}・${esc(TAX_METH_M[tr.meth] || tr.meth)}・退 ${yen(tr.tax)} − ${feeLabel(tr)} ＝ 實退 ${yen(netV)}</small>
         </button>
         <button type="button" class="tax-stat-btn${tr.done ? ' done' : ''}" data-taxdone="${it.id}">${tr.done ? '✔ 已退稅' : '待退稅'}</button>
       </div>`;
@@ -1989,7 +2004,7 @@ $('#importReplace').addEventListener('click', () => doImport('replace'));
 $('#dlCsv').addEventListener('click', () => {
   if (!ex.items.length) return toast('仲未有紀錄');
   const q = v => `"${String(v).replace(/"/g, '""')}"`;
-  const rows = [['日期','項目','類別','金額','貨幣','折合日圓','折合港幣','付款人','分攤人數','分攤給','退稅平台','退稅方式','退稅額（日圓）','服務費（日圓）','實退（日圓）','退稅狀態']];
+  const rows = [['日期','項目','類別','金額','貨幣','折合日圓','折合港幣','付款人','分攤人數','分攤給','退稅平台','退稅方式','退稅額（日圓）','服務費計法','服務費（日圓）','實退（日圓）','退稅狀態']];
   const order = EXP_DAYS.map(d => d.v);
   [...ex.items].sort((a, b) => order.indexOf(a.day) - order.indexOf(b.day)).forEach(it => {
     const j = toJPY(it), tr = it.tr;
@@ -1997,7 +2012,7 @@ $('#dlCsv').addEventListener('click', () => {
       DAY_NAME[it.day] || it.day, it.t, (CAT[it.cat] || CAT.other).n, it.amt, it.cur === 'HKD' ? '港幣' : '日圓',
       Math.round(j), (j * ex.rate).toFixed(1), it.payer, it.split.length, it.split.join('、'),
       tr ? (TAX_PLAT_M[tr.plat] || tr.plat) : '', tr ? (TAX_METH_M[tr.meth] || tr.meth) : '',
-      tr ? Math.round(tr.tax || 0) : '', tr ? Math.round(tr.fee || 0) : '', tr ? Math.round(netTax(it)) : '',
+      tr ? Math.round(tr.tax || 0) : '', tr ? (tr.feeMode === 'pct' ? tr.feeVal + '%' : '定額') : '', tr ? Math.round(tr.fee || 0) : '', tr ? Math.round(netTax(it)) : '',
       tr ? (tr.done ? '已退稅' : '待退稅') : ''
     ]);
   });
